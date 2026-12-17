@@ -105,13 +105,12 @@ h2 {
     margin: auto;
 }
 
-.memory-card {
-    background: white;
-    border-radius: 20px;
-    overflow: hidden;
-    box-shadow: 0 8px 25px rgba(120, 50, 80, 0.12);
-    transition: 0.3s;
-    text-align: left;
+.memory-card img {
+    width: 100%;
+    height: 280px;
+    object-fit: contain;
+    display: block;
+    background: #fff5f8;
 }
 
 .memory-card:hover {
