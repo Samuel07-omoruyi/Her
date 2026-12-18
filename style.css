@@ -665,3 +665,121 @@ body.welcome-active { overflow: hidden; }
     .welcome-screen, .welcome-card, .welcome-heart, .welcome-stars,
     .welcome-screen::before, .welcome-screen::after { animation: none; transition: none; }
 }
+
+
+/* =========================================
+   WRITTEN IN THE STARS — CHERYL'S CONSTELLATION
+========================================= */
+.stars-section {
+    position: relative;
+    overflow: hidden;
+    padding: 92px 22px 82px;
+    text-align: center;
+    color: #fff4fb;
+    background:
+        radial-gradient(ellipse at 15% 15%, rgba(231,124,169,.18), transparent 34%),
+        radial-gradient(ellipse at 85% 80%, rgba(246,213,138,.13), transparent 30%),
+        linear-gradient(145deg, #190d2b, #351638 58%, #542044);
+}
+.stars-heading { max-width: 680px; margin: 0 auto 30px; }
+.stars-eyebrow {
+    color: #f6d58a;
+    font-size: .75rem;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+.stars-section h2 {
+    margin: 8px 0 12px;
+    color: #fff3fa;
+    font-family: Georgia, serif;
+    font-size: clamp(2rem, 5vw, 3rem);
+}
+.stars-heading > p:last-child { color: #ead5e4; }
+.stars-form {
+    width: min(100%, 560px);
+    margin: 0 auto 30px;
+    text-align: left;
+}
+.stars-form label {
+    display: block;
+    margin: 0 0 8px 4px;
+    color: #f6d58a;
+    font-size: .9rem;
+}
+.stars-input-row { display: flex; gap: 10px; }
+.stars-input-row input {
+    min-width: 0;
+    flex: 1;
+    padding: 14px 17px;
+    border: 1px solid rgba(255,255,255,.3);
+    border-radius: 28px;
+    outline: none;
+    color: #fff;
+    background: rgba(255,255,255,.1);
+    font: inherit;
+}
+.stars-input-row input:focus {
+    border-color: #f6d58a;
+    box-shadow: 0 0 0 3px rgba(246,213,138,.14);
+}
+.stars-input-row input::placeholder { color: #d8bfd2; }
+.stars-input-row button {
+    flex-shrink: 0;
+    margin: 0;
+    color: #4c1b3c;
+    background: linear-gradient(135deg, #ffe8b0, #eebd69);
+}
+.constellation-card {
+    width: min(100%, 900px);
+    margin: 0 auto;
+    padding: 18px 22px 28px;
+    border: 1px solid rgba(255,225,184,.25);
+    border-radius: 24px;
+    background: linear-gradient(145deg, rgba(255,255,255,.09), rgba(255,255,255,.025));
+    box-shadow: 0 20px 60px rgba(0,0,0,.2), inset 0 1px rgba(255,255,255,.08);
+}
+#constellationCanvas { display: block; width: 100%; height: auto; overflow: visible; }
+.constellation-name {
+    fill: none;
+    stroke: rgba(246,213,138,.23);
+    stroke-width: 1.2px;
+    font: 500 112px Georgia, serif;
+    letter-spacing: 5px;
+}
+.constellation-line {
+    stroke: rgba(246,213,138,.62);
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    filter: drop-shadow(0 0 4px rgba(246,213,138,.55));
+}
+.constellation-star {
+    fill: #fff0c2;
+    filter: drop-shadow(0 0 6px #f6d58a);
+}
+.constellation-caption {
+    margin-top: -4px;
+    color: #f6d58a;
+    font-family: Georgia, serif;
+    font-size: .9rem;
+    letter-spacing: 2px;
+}
+.constellation-message {
+    max-width: 600px;
+    margin: 14px auto 0;
+    color: #f8e8f2;
+    font-family: Georgia, serif;
+    font-size: 1.12rem;
+    line-height: 1.8;
+}
+.stars-note { margin-top: 22px; color: #d9bfd2; font-size: .85rem; }
+@media (max-width: 620px) {
+    .stars-section { padding: 70px 16px; }
+    .stars-input-row { flex-direction: column; }
+    .stars-input-row button { width: 100%; }
+    .constellation-card { padding: 10px 8px 22px; }
+    .constellation-name { font-size: 105px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .constellation-star { filter: none; }
+}
