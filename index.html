@@ -102,6 +102,39 @@
 
     </section>
 
+
+    <section class="stars-section" id="written-in-the-stars">
+        <div class="stars-heading">
+            <p class="stars-eyebrow">A little magic written just for you</p>
+            <h2>Written in the Stars ✨</h2>
+            <p>Every name has its own kind of magic. Type yours below and let the stars tell a little story.</p>
+        </div>
+
+        <form class="stars-form" id="constellationForm">
+            <label for="constellationName">Your beautiful name</label>
+            <div class="stars-input-row">
+                <input id="constellationName" name="name" type="text" value="Cheryl"
+                    maxlength="18" autocomplete="off" placeholder="Enter your name" required>
+                <button type="submit">Create my stars ✦</button>
+            </div>
+        </form>
+
+        <div class="constellation-card" aria-live="polite">
+            <svg id="constellationCanvas" viewBox="0 0 800 280" role="img"
+                aria-label="A personalised constellation made from stars">
+                <text class="constellation-name" id="constellationSvgName"
+                    x="400" y="165" text-anchor="middle">CHERYL</text>
+                <g id="constellationLines"></g>
+                <g id="constellationStars"></g>
+            </svg>
+            <p class="constellation-caption" id="constellationCaption">CHERYL — a little universe of her own</p>
+            <p class="constellation-message" id="constellationMessage">
+                Cheryl, your name is one of a kind. Just like the stars, your light has its own place in the universe.
+            </p>
+        </div>
+        <p class="stars-note">A little piece of art inspired by your name, made just for you. ♡</p>
+    </section>
+
     <section class="quote">
         <h2>"The world is a little more beautiful because you're in it."</h2>
         <p>Never forget that. ❤️</p>
