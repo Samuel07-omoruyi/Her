@@ -140,15 +140,26 @@
         <p>Never forget that. ❤️</p>
     </section>
 
-    <section class="letter">
-        <h2>A Little Birthday Message 💌</h2>
-        <p>
-            On your special day, I just want to wish you genuine happiness.
-            I hope you achieve everything you've been working towards.
-            May you always have reasons to smile, people who genuinely
-            care about you, and beautiful memories to look back on.
-            Enjoy every moment of your day. You deserve it.
-        </p>
+    <section class="letter letter-experience" id="birthday-letter">
+        <p class="letter-eyebrow">A note from the heart</p>
+        <h2>Something I Wanted You to Read 💌</h2>
+        <p class="letter-instruction">There is a little letter here, written especially for you.</p>
+        <button class="open-letter-button" id="openLetterBtn" type="button" aria-expanded="false" aria-controls="letterPaper">
+            <span class="letter-envelope" aria-hidden="true">
+                <span class="letter-envelope-flap"></span>
+                <span class="letter-envelope-heart">♡</span>
+            </span>
+            <span>Open your letter</span>
+        </button>
+        <article class="letter-paper" id="letterPaper" aria-live="polite" hidden>
+            <div class="letter-paper-inner">
+                <p class="letter-date">A little reminder, just for you</p>
+                <p class="letter-dear">Dear Cheryl,</p>
+                <p class="letter-typed-text" id="letterTypedText"></p>
+                <p class="letter-signoff" id="letterSignoff" hidden>With love, always. ♡</p>
+            </div>
+        </article>
+        <button class="letter-replay-button" id="replayLetterBtn" type="button" hidden>Read it again ♡</button>
     </section>
 
 
