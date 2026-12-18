@@ -144,3 +144,33 @@ envelopes.forEach((envelope) => {
 
 });
 
+
+
+// =========================================
+// CHERYL'S WELCOME SCREEN
+// =========================================
+const welcomeScreen = document.getElementById("welcomeScreen");
+const enterBirthdayBtn = document.getElementById("enterBirthdayBtn");
+
+document.body.classList.add("welcome-active");
+
+enterBirthdayBtn.addEventListener("click", () => {
+    welcomeScreen.classList.add("leaving");
+    document.body.classList.remove("welcome-active");
+
+    // Remove the welcome layer after its fade-out transition.
+    window.setTimeout(() => {
+        welcomeScreen.remove();
+    }, 950);
+
+    // A gentle celebratory burst as Cheryl enters.
+    if (typeof confetti === "function") {
+        confetti({
+            particleCount: 90,
+            spread: 75,
+            startVelocity: 28,
+            origin: { y: 0.65 },
+            colors: ["#ffb6d2", "#f6d58a", "#ffffff", "#c084fc"]
+        });
+    }
+});
