@@ -7,7 +7,29 @@
     <title>Happy Birthday ❤️</title>
     <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body class="birthday-locked">\n
+    <!-- Midnight birthday countdown: Cheryl's surprise unlocks at 12:00 AM WAT -->
+    <section id="birthdayLockScreen" class="birthday-lock-screen" aria-live="polite">
+        <div class="lock-stars" aria-hidden="true">✦　·　✧　　✦　·　✧　·　✦</div>
+        <div class="birthday-lock-card">
+            <div class="lock-heart" aria-hidden="true">♡</div>
+            <p class="lock-eyebrow">A little world made with love</p>
+            <h1>Cheryl, your surprise is waiting...</h1>
+            <p class="lock-message">Your birthday magic is almost ready. The stars are getting in place, and every little detail is waiting for its moment.</p>
+            <div class="countdown-label">Your birthday begins in</div>
+            <div class="countdown" role="timer" aria-label="Time until the birthday surprise unlocks">
+                <div class="countdown-unit"><span id="countdownHours">00</span><small>Hours</small></div>
+                <span class="countdown-colon">:</span>
+                <div class="countdown-unit"><span id="countdownMinutes">30</span><small>Minutes</small></div>
+                <span class="countdown-colon">:</span>
+                <div class="countdown-unit"><span id="countdownSeconds">00</span><small>Seconds</small></div>
+            </div>
+            <p class="lock-footnote">The surprise opens at midnight · Nigerian time (WAT)</p>
+            <div class="lock-bottom-heart" aria-hidden="true">✧ made just for you ✧</div>
+        </div>
+    </section>
+
+
 
     <!-- Personal welcome screen for Cheryl -->
     <div class="welcome-screen" id="welcomeScreen">
