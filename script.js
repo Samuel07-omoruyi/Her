@@ -10,25 +10,91 @@ const closeVideo = document.getElementById("closeVideo");
 
 const birthdayVideo = document.getElementById("birthdayVideo");
 
+// Birthday confetti celebration
+function launchConfetti() {
+    const duration = 6 * 1000;
+    const animationEnd = Date.now() + duration;
+
+    const defaults = {
+        startVelocity: 35,
+        spread: 360,
+        ticks: 60,
+        zIndex: 2000,
+        gravity: 0.9
+    };
+
+    function randomInRange(min, max) {
+        return Math.random() * (max - min) + min;
+    }
+
+    const interval = setInterval(() => {
+        const timeLeft = animationEnd - Date.now();
+
+        if (timeLeft <= 0) {
+            clearInterval(interval);
+            return;
+        }
+
+        const particleCount = 50 * (timeLeft / duration);
+
+        // Left and right confetti bursts
+        confetti({
+            ...defaults,
+            particleCount,
+            origin: {
+                x: randomInRange(0.1, 0.3),
+                y: Math.random() - 0.2
+            },
+            colors: ["#ff69b4", "#ffb6c1", "#ffd700", "#ffffff", "#c084fc"]
+        });
+
+        confetti({
+            ...defaults,
+            particleCount,
+            origin: {
+                x: randomInRange(0.7, 0.9),
+                y: Math.random() - 0.2
+            },
+            colors: ["#ff69b4", "#ffb6c1", "#ffd700", "#ffffff", "#c084fc"]
+        });
+
+    }, 250);
+
+    // Big celebration burst in the middle
+    confetti({
+        particleCount: 150,
+        spread: 100,
+        origin: { y: 0.6 },
+        zIndex: 2000,
+        colors: ["#ff69b4", "#ffb6c1", "#ffd700", "#ffffff", "#c084fc"]
+    });
+}
+
+// Open surprise and celebrate
 surpriseBtn.addEventListener("click", () => {
     surpriseModal.style.display = "flex";
+    launchConfetti();
 });
 
+// Close surprise
 closeSurprise.addEventListener("click", () => {
     surpriseModal.style.display = "none";
 });
 
+// Open birthday video
 videoBtn.addEventListener("click", () => {
     videoModal.style.display = "flex";
     birthdayVideo.play().catch(() => {});
 });
 
+// Close birthday video
 closeVideo.addEventListener("click", () => {
     videoModal.style.display = "none";
     birthdayVideo.pause();
     birthdayVideo.currentTime = 0;
 });
 
+// Close modals when clicking outside
 window.addEventListener("click", (event) => {
     if (event.target === surpriseModal) {
         surpriseModal.style.display = "none";
