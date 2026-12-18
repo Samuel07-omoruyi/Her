@@ -366,3 +366,65 @@ openLetterBtn.addEventListener("click", () => {
     if (letterPaper.hidden) revealBirthdayLetter();
 });
 replayLetterBtn.addEventListener("click", revealBirthdayLetter);
+
+
+// =========================================
+// CHERYL'S MIDNIGHT UNLOCK — AFRICA/LAGOS
+// Birthday: 19 December 2026, 12:00 AM WAT
+// =========================================
+(() => {
+    // Midnight in Lagos (UTC+1) is 23:00 UTC on 18 December 2026.
+    const unlockAt = Date.parse("2026-12-18T23:00:00Z");
+    const lockScreen = document.getElementById("birthdayLockScreen");
+    const hoursNode = document.getElementById("countdownHours");
+    const minutesNode = document.getElementById("countdownMinutes");
+    const secondsNode = document.getElementById("countdownSeconds");
+
+    if (!lockScreen || !hoursNode || !minutesNode || !secondsNode) return;
+
+    let countdownInterval;
+
+    function unlockBirthdayWorld() {
+        window.clearInterval(countdownInterval);
+        document.body.classList.remove("birthday-locked");
+        lockScreen.classList.add("unlocking");
+        window.setTimeout(() => lockScreen.remove(), 650);
+
+        if (typeof confetti === "function") {
+            confetti({
+                particleCount: 180,
+                spread: 110,
+                startVelocity: 36,
+                origin: { y: 0.58 },
+                zIndex: 11000,
+                colors: ["#ffe8b0", "#ffb6d2", "#ffffff", "#e77ca9", "#f6d58a"]
+            });
+        }
+    }
+
+    function updateCountdown() {
+        const remaining = unlockAt - Date.now();
+
+        if (remaining <= 0) {
+            hoursNode.textContent = "00";
+            minutesNode.textContent = "00";
+            secondsNode.textContent = "00";
+            unlockBirthdayWorld();
+            return;
+        }
+
+        const totalSeconds = Math.floor(remaining / 1000);
+        const hours = Math.floor(totalSeconds / 3600);
+        const minutes = Math.floor((totalSeconds % 3600) / 60);
+        const seconds = totalSeconds % 60;
+
+        hoursNode.textContent = String(hours).padStart(2, "0");
+        minutesNode.textContent = String(minutes).padStart(2, "0");
+        secondsNode.textContent = String(seconds).padStart(2, "0");
+    }
+
+    updateCountdown();
+    if (Date.now() < unlockAt) {
+        countdownInterval = window.setInterval(updateCountdown, 1000);
+    }
+})();
