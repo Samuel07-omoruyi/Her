@@ -174,3 +174,107 @@ enterBirthdayBtn.addEventListener("click", () => {
         });
     }
 });
+
+
+// =========================================
+// WRITTEN IN THE STARS — PERSONAL CONSTELLATION
+// =========================================
+const constellationForm = document.getElementById("constellationForm");
+const constellationInput = document.getElementById("constellationName");
+const constellationSvgName = document.getElementById("constellationSvgName");
+const constellationLines = document.getElementById("constellationLines");
+const constellationStars = document.getElementById("constellationStars");
+const constellationCaption = document.getElementById("constellationCaption");
+const constellationMessage = document.getElementById("constellationMessage");
+const svgNamespace = "http://www.w3.org/2000/svg";
+
+function createConstellation(name) {
+    const cleanName = name.trim().replace(/\s+/g, " ");
+    if (!cleanName) return;
+
+    const displayName = cleanName.toUpperCase();
+    constellationSvgName.textContent = displayName;
+    constellationCaption.textContent = displayName + " — a little universe of her own";
+    constellationMessage.textContent =
+        cleanName + ", your name is one of a kind. Like the stars, your light has its own place in the universe. Never forget how wonderfully unique you are.";
+
+    constellationLines.replaceChildren();
+    constellationStars.replaceChildren();
+
+    // A repeatable seed makes the same name produce the same star pattern.
+    let seed = 0;
+    for (const character of cleanName) {
+        seed = (seed * 31 + character.charCodeAt(0)) >>> 0;
+    }
+    function random() {
+        seed = (seed * 1664525 + 1013904223) >>> 0;
+        return seed / 4294967296;
+    }
+
+    const points = [];
+    const count = Math.max(22, Math.min(54, cleanName.length * 7));
+    const usableWidth = Math.min(650, Math.max(300, cleanName.length * 92));
+    const left = (800 - usableWidth) / 2;
+
+    for (let i = 0; i < count; i++) {
+        const x = left + (i / (count - 1)) * usableWidth + (random() - .5) * 22;
+        const y = 55 + random() * 160;
+        points.push({ x, y, size: 1.5 + random() * 2.8 });
+    }
+
+    // Join each star to the next, creating a connected constellation.
+    points.forEach((point, index) => {
+        if (index < points.length - 1) {
+            const next = points[index + 1];
+            const line = document.createElementNS(svgNamespace, "line");
+            line.setAttribute("x1", point.x);
+            line.setAttribute("y1", point.y);
+            line.setAttribute("x2", next.x);
+            line.setAttribute("y2", next.y);
+            line.setAttribute("class", "constellation-line");
+            constellationLines.appendChild(line);
+        }
+
+        const star = document.createElementNS(svgNamespace, "circle");
+        star.setAttribute("cx", point.x);
+        star.setAttribute("cy", point.y);
+        star.setAttribute("r", point.size);
+        star.setAttribute("class", "constellation-star");
+        constellationStars.appendChild(star);
+    });
+
+    // Add a few brighter guiding stars.
+    [2, Math.floor(points.length / 2), points.length - 3].forEach(index => {
+        const point = points[index];
+        if (!point) return;
+        const glow = document.createElementNS(svgNamespace, "circle");
+        glow.setAttribute("cx", point.x);
+        glow.setAttribute("cy", point.y);
+        glow.setAttribute("r", 5.5);
+        glow.setAttribute("class", "constellation-star");
+        constellationStars.appendChild(glow);
+    });
+}
+
+const initialConstellationName = constellationInput.value || "Cheryl";
+createConstellation(initialConstellationName);
+
+const constellationName = new URLSearchParams(window.location.search).get("name");
+if (constellationName && constellationName.trim()) {
+    constellationInput.value = constellationName.trim().slice(0, 18);
+    createConstellation(constellationInput.value);
+}
+
+constellationForm.addEventListener("submit", event => {
+    event.preventDefault();
+    createConstellation(constellationInput.value);
+    if (typeof confetti === "function") {
+        confetti({
+            particleCount: 55,
+            spread: 65,
+            startVelocity: 22,
+            origin: { y: 0.68 },
+            colors: ["#fff0c2", "#f6d58a", "#ffb6d2", "#ffffff"]
+        });
+    }
+});
