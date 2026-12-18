@@ -325,3 +325,44 @@ relightCandlesBtn.addEventListener("click", () => {
     relightCandlesBtn.hidden = true;
     blowCandlesBtn.hidden = false;
 });
+
+
+// =========================================
+// OPEN CHERYL'S HANDWRITTEN-STYLE LETTER
+// =========================================
+const openLetterBtn = document.getElementById("openLetterBtn");
+const letterPaper = document.getElementById("letterPaper");
+const letterTypedText = document.getElementById("letterTypedText");
+const letterSignoff = document.getElementById("letterSignoff");
+const replayLetterBtn = document.getElementById("replayLetterBtn");
+
+const birthdayLetterMessage =
+    "On your special day, I just want you to know that I hope life gives you every reason to smile. Keep believing in yourself, keep chasing the things that make your heart happy, and never forget how much beauty you bring into the world.\n\nMay this new chapter be filled with genuine happiness, unexpected blessings, beautiful memories, and people who remind you how loved and appreciated you are. You deserve all the good things coming your way.\n\nHappy Birthday, Cheryl. Keep being wonderfully you. ❤️";
+
+let letterTypingTimer;
+
+function revealBirthdayLetter() {
+    window.clearInterval(letterTypingTimer);
+    letterTypedText.textContent = "";
+    letterSignoff.hidden = true;
+    letterPaper.hidden = false;
+    replayLetterBtn.hidden = true;
+    openLetterBtn.classList.add("open");
+    openLetterBtn.setAttribute("aria-expanded", "true");
+
+    let characterIndex = 0;
+    letterTypingTimer = window.setInterval(() => {
+        letterTypedText.textContent += birthdayLetterMessage.charAt(characterIndex);
+        characterIndex += 1;
+        if (characterIndex >= birthdayLetterMessage.length) {
+            window.clearInterval(letterTypingTimer);
+            letterSignoff.hidden = false;
+            replayLetterBtn.hidden = false;
+        }
+    }, 28);
+}
+
+openLetterBtn.addEventListener("click", () => {
+    if (letterPaper.hidden) revealBirthdayLetter();
+});
+replayLetterBtn.addEventListener("click", revealBirthdayLetter);
