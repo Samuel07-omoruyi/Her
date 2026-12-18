@@ -106,3 +106,41 @@ window.addEventListener("click", (event) => {
         birthdayVideo.currentTime = 0;
     }
 });
+
+
+// =================================
+// INTERACTIVE ENVELOPE ANIMATION
+// =================================
+
+const envelopes = document.querySelectorAll(".envelope-card");
+
+envelopes.forEach((envelope) => {
+
+    function toggleEnvelope() {
+        const isAlreadyOpen = envelope.classList.contains("open");
+
+        // Close all other envelopes first
+        envelopes.forEach((item) => {
+            item.classList.remove("open");
+            item.setAttribute("aria-expanded", "false");
+        });
+
+        // Open the selected envelope
+        if (!isAlreadyOpen) {
+            envelope.classList.add("open");
+            envelope.setAttribute("aria-expanded", "true");
+        }
+    }
+
+    envelope.addEventListener("click", toggleEnvelope);
+
+    // Allow keyboard interaction
+    envelope.addEventListener("keydown", (event) => {
+        if (event.key === "Enter" || event.key === " ") {
+            event.preventDefault();
+            toggleEnvelope();
+        }
+    });
+
+});
+
