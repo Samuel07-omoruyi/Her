@@ -278,3 +278,50 @@ constellationForm.addEventListener("submit", event => {
         });
     }
 });
+
+
+// =========================================
+// BLOW OUT CHERYL'S BIRTHDAY CANDLES
+// =========================================
+const cakeStage = document.querySelector(".cake-stage");
+const blowCandlesBtn = document.getElementById("blowCandlesBtn");
+const relightCandlesBtn = document.getElementById("relightCandlesBtn");
+const cakeWish = document.getElementById("cakeWish");
+
+blowCandlesBtn.addEventListener("click", () => {
+    cakeStage.classList.add("blown-out");
+    blowCandlesBtn.hidden = true;
+    cakeWish.hidden = false;
+    relightCandlesBtn.hidden = false;
+
+    if (typeof confetti === "function") {
+        confetti({
+            particleCount: 180,
+            spread: 110,
+            startVelocity: 34,
+            origin: { y: 0.58 },
+            colors: ["#ffe8b0", "#ffb6d2", "#ffffff", "#e77ca9", "#f6d58a"]
+        });
+        setTimeout(() => confetti({
+            particleCount: 85,
+            angle: 60,
+            spread: 65,
+            origin: { x: 0, y: 0.65 },
+            colors: ["#ffe8b0", "#ffb6d2", "#ffffff"]
+        }), 250);
+        setTimeout(() => confetti({
+            particleCount: 85,
+            angle: 120,
+            spread: 65,
+            origin: { x: 1, y: 0.65 },
+            colors: ["#ffe8b0", "#ffb6d2", "#ffffff"]
+        }), 450);
+    }
+});
+
+relightCandlesBtn.addEventListener("click", () => {
+    cakeStage.classList.remove("blown-out");
+    cakeWish.hidden = true;
+    relightCandlesBtn.hidden = true;
+    blowCandlesBtn.hidden = false;
+});
