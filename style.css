@@ -964,3 +964,39 @@ body.welcome-active { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) {
     .candle-flame { animation: none; }
 }
+
+
+/* =========================================
+   CHERYL'S OPENING LOVE LETTER
+========================================= */
+.letter-experience {
+    max-width: none;
+    padding: 92px 20px 100px;
+    text-align: center;
+    background: radial-gradient(ellipse at 50% 25%, rgba(255,255,255,.95), transparent 55%), linear-gradient(145deg, #fff5f8, #f8e2ed);
+}
+.letter-eyebrow { color: #a45a7e; font-size: .76rem; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; }
+.letter-experience h2 { margin: 8px 0 10px; color: #7b2858; font-family: Georgia, serif; font-size: clamp(1.9rem, 5vw, 2.8rem); }
+.letter-instruction { color: #815b70; }
+.open-letter-button { display: flex; flex-direction: column; align-items: center; gap: 12px; margin: 30px auto 0; padding: 12px 22px 16px; color: #713052; background: transparent; box-shadow: none; }
+.open-letter-button:hover { background: rgba(255,255,255,.45); }
+.letter-envelope { position: relative; display: block; width: 190px; height: 122px; border-radius: 8px; background: linear-gradient(145deg, #e99ab8, #c96791); box-shadow: 0 14px 28px rgba(110,40,78,.2); overflow: hidden; transition: transform .5s ease, box-shadow .5s ease; }
+.letter-envelope::before, .letter-envelope::after { content: ""; position: absolute; inset: 0; z-index: 2; }
+.letter-envelope::before { background: #f4b4cb; clip-path: polygon(0 0, 50% 62%, 100% 0); transform-origin: top; transition: transform .7s ease; }
+.letter-envelope::after { background: linear-gradient(35deg, #d7799e, #efabc3); clip-path: polygon(0 100%, 50% 42%, 100% 100%); }
+.letter-envelope-flap { position: absolute; inset: 0; background: #f8c9d9; clip-path: polygon(0 0, 100% 0, 50% 62%); transform-origin: top; transition: transform .7s ease; z-index: 3; }
+.letter-envelope-heart { position: absolute; z-index: 4; top: 47%; left: 50%; color: white; font-size: 28px; transform: translate(-50%,-50%); transition: opacity .3s ease; }
+.open-letter-button.open .letter-envelope { transform: translateY(8px); box-shadow: 0 5px 14px rgba(110,40,78,.12); }
+.open-letter-button.open .letter-envelope-flap, .open-letter-button.open .letter-envelope::before { transform: rotateX(180deg); opacity: .25; }
+.open-letter-button.open .letter-envelope-heart { opacity: 0; }
+.letter-paper { width: min(100%, 690px); margin: 26px auto 0; padding: 12px; border: 1px solid rgba(168,112,126,.28); border-radius: 5px; background: #fffaf0; box-shadow: 0 18px 48px rgba(83,38,63,.15); text-align: left; animation: letterUnfold .9s cubic-bezier(.2,.75,.25,1) both; }
+.letter-paper-inner { min-height: 300px; padding: clamp(22px, 5vw, 46px); border: 1px solid rgba(190,145,117,.25); background: repeating-linear-gradient(to bottom, transparent 0 35px, rgba(181,150,140,.12) 36px); color: #593b46; font-family: "Segoe Print", "Bradley Hand", "Comic Sans MS", cursive; line-height: 2.1; }
+.letter-date { margin-bottom: 20px; color: #a17a82; font-family: Georgia, serif; font-size: .82rem; font-style: italic; text-align: right; }
+.letter-dear { margin-bottom: 8px; color: #8a3e62; font-size: 1.12rem; }
+.letter-typed-text { min-height: 175px; white-space: pre-line; font-size: clamp(.96rem, 2vw, 1.08rem); }
+.letter-signoff { margin-top: 18px; color: #8a3e62; font-size: 1.05rem; text-align: right; animation: letterInk .8s ease both; }
+.letter-replay-button { color: #713052; background: #fff; border: 1px solid rgba(168,112,126,.3); }
+@keyframes letterUnfold { from { opacity: 0; transform: perspective(900px) rotateX(-12deg) translateY(18px); clip-path: inset(0 0 85% 0); } to { opacity: 1; transform: perspective(900px) rotateX(0) translateY(0); clip-path: inset(0 0 0 0); } }
+@keyframes letterInk { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+@media (max-width: 520px) { .letter-paper-inner { padding: 22px 18px; } .letter-typed-text { min-height: 220px; } }
+@media (prefers-reduced-motion: reduce) { .letter-envelope, .letter-envelope-flap, .letter-envelope::before { transition: none; } .letter-paper { animation: none; } }
