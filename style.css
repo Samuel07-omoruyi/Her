@@ -236,3 +236,133 @@ footer h2 {
         max-width: 280px;
     }
 }
+
+/* =================================
+   INTERACTIVE BIRTHDAY ENVELOPES
+================================= */
+
+.envelope-card {
+    cursor: pointer;
+    text-align: center;
+    padding: 25px 15px;
+    border-radius: 20px;
+    background: white;
+    box-shadow: 0 8px 25px rgba(120, 50, 80, 0.12);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    outline: none;
+}
+
+.envelope-card:hover,
+.envelope-card:focus-visible {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 30px rgba(120, 50, 80, 0.2);
+}
+
+.envelope {
+    width: 220px;
+    height: 150px;
+    position: relative;
+    margin: 45px auto 25px;
+    background: #f3a6c2;
+    border-radius: 8px;
+    perspective: 800px;
+}
+
+/* Picture inside the envelope */
+.envelope img {
+    position: absolute;
+    width: 145px;
+    height: 185px;
+    object-fit: contain;
+    background: white;
+    padding: 5px;
+    border-radius: 8px;
+    left: 50%;
+    bottom: 8px;
+    transform: translateX(-50%) translateY(65px) scale(0.8);
+    opacity: 0;
+    z-index: 2;
+    transition: transform 0.9s ease, opacity 0.6s ease;
+    box-shadow: 0 5px 18px rgba(0,0,0,0.2);
+}
+
+/* Envelope front */
+.envelope-front {
+    position: absolute;
+    inset: 0;
+    background: #e98eb1;
+    clip-path: polygon(0 0, 50% 65%, 100% 0, 100% 100%, 0 100%);
+    border-radius: 8px;
+    z-index: 3;
+}
+
+/* Envelope opening flap */
+.envelope-flap {
+    position: absolute;
+    inset: 0;
+    background: #f8c0d4;
+    clip-path: polygon(0 0, 100% 0, 50% 65%);
+    transform-origin: top center;
+    transition: transform 0.7s ease;
+    z-index: 4;
+}
+
+/* Little heart seal */
+.envelope-heart {
+    position: absolute;
+    top: 48%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: white;
+    font-size: 25px;
+    z-index: 5;
+    transition: opacity 0.3s ease;
+}
+
+/* When envelope opens */
+.envelope-card.open .envelope-flap {
+    transform: rotateX(180deg);
+    z-index: 1;
+}
+
+.envelope-card.open .envelope img {
+    opacity: 1;
+    transform: translateX(-50%) translateY(-95px) scale(1);
+    z-index: 2;
+}
+
+.envelope-card.open .envelope-heart {
+    opacity: 0;
+}
+
+.envelope-card.open .envelope {
+    margin-bottom: 25px;
+}
+
+.envelope-card .memory-content {
+    padding: 15px 10px;
+}
+
+.envelope-card .memory-content p {
+    font-size: 0.95rem;
+}
+
+/* Mobile adjustments */
+@media (max-width: 800px) {
+    .envelope {
+        width: 220px;
+    }
+
+    .envelope-card {
+        margin-bottom: 20px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .envelope img,
+    .envelope-flap,
+    .envelope-heart {
+        transition: none;
+    }
+}
+
